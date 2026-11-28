@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/js/all.js"></script>
+    <title>Document</title>
+  </head>
+  <body class="flex justify-between bg-blue-500">
+    <section class="bg-[#f4f4f4] h-[600px] w-[350px] ml-[60px] mt-[60px]">
+      <header class="flex items-center justify-between px-4 py-2">
+        <div class="flex items-center gap-2">
+          <!-- ដាក់ id លើ button ផ្ទាល់ -->
+          <div class="relative">
+            <button
+              id="dropdownBtn"
+              type="button"
+              class="p-1 cursor-pointer text-slate-800"
+            >
+              <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div
+              id="menuBox"
+              class="absolute left-0 z-50 hidden py-1 mt-2 border rounded-lg shadow-lg w-44 bg-slate-800 text-slate-100 border-slate-700"
+            >
+              <a
+                href="./ex.html"
+                class="block px-4 py-2 text-sm hover:bg-slate-700"
+                >Home</a
+              >
+              <a
+                id="open_Module_AnalyScore"
+                class="block px-4 py-2 text-sm hover:bg-slate-700"
+                >Analy Score</a
+              >
+              <a href="#" class="block px-4 py-2 text-sm hover:bg-slate-700"
+                >Settings</a
+              >
+            </div>
+          </div>
+
+          <div class="font-bold uppercase cursor-pointer text-slate-900">
+            Dom app
+          </div>
+        </div>
+        <div>
+          <i
+            class="cursor-pointer fa-solid fa-magnifying-glass text-slate-800"
+          ></i>
+        </div>
+      </header>
+
+      <div class="w-full h-0.5 bg-slate-200"></div>
+
+      <section>
+        <div
+          id="module_Analy_Score"
+          class="hidden bg-[#ffffff] border-1 border-slate-200 w-[300px] h-auto m-auto mt-[50px]"
+        >
+          <div
+            id="close_Module_AnalyScore"
+            class="flex justify-end pt-1 pr-1 cursor-pointer"
+          >
+            <i class="text-red-600 fa-regular fa-circle-xmark"></i>
+          </div>
+          <h2 class="font-bold text-center capitalize">Analy Score</h2>
+          <div>
+            <form action="" class="pl-5 pr-5">
+              <label for="" class="font-bold text-gray-500 text-[13px]"
+                >Math</label
+              ><br />
+              <input
+                class="w-full py-1 mt-1 mb-3 border-2 border-blue-600 rounded-sm cursor-pointer"
+                type="text"
+                name=""
+                id="mathInput"
+                placeholder="Your Score..."
+                required
+              />
+              <br /><label for="" class="font-bold text-gray-500 text-[13px]"
+                >Statistic</label
+              ><br />
+              <input
+                class="w-full py-1 mt-1 mb-3 border-2 border-blue-600 rounded-sm cursor-pointer"
+                type="text"
+                name=""
+                id="statisticInput"
+                placeholder="Your Score..."
+                required
+              />
+              <br /><label for="" class="font-bold text-gray-500 text-[13px]"
+                >Khmer</label
+              ><br />
+              <input
+                class="w-full py-1 mt-1 mb-3 border-2 border-blue-600 rounded-sm cursor-pointer"
+                type="text"
+                name=""
+                id="khmerInput"
+                placeholder="Your Score..."
+                required
+              />
+              <br />
+              <button
+                class="w-full py-2 mb-5 font-bold text-white uppercase bg-blue-600"
+                id="submitScore"
+                type="submit"
+              >
+                Submit
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <div
+        id="result_Module"
+        class="hidden bg-[#ffffff] border-1 border-slate-200 w-[300px] h-auto m-auto mt-[50px]"
+      >
+        <div
+          id="close_Module_Result"
+          class="flex justify-end pt-1 pr-1 cursor-pointer"
+        >
+          <i class="text-red-600 fa-regular fa-circle-xmark"></i>
+        </div>
+        <h2 class="font-bold text-center capitalize text-[18px]">Result</h2>
+        <div>
+          <div class="flex gap-3 pl-5">
+            <p class="text-slate-700">Math score :</p>
+            <p id="mathShow"></p>
+          </div>
+          <div class="flex gap-3 pl-5">
+            <p class="text-slate-700">Statistic score :</p>
+            <p id="statisticShow"></p>
+          </div>
+          <div class="flex gap-3 pb-2 pl-5">
+            <p class="text-slate-700">Khmer score :</p>
+            <p id="khmerShow"></p>
+          </div>
+          <div class="w-[200px] m-auto h-0.5 bg-slate-200"></div>
+
+          <div class="pt-2">
+            <div class="flex gap-3 pl-5">
+              <p class="font-bold">Total Score :</p>
+              <p id="totalScoreShow" class="text-blue-600"></p>
+            </div>
+            <div class="flex gap-3 pl-5">
+              <p class="font-bold">Average :</p>
+              <div class="flex">
+                <p id="averageShow" class="text-blue-600"></p>
+                <p>%</p>
+              </div>
+            </div>
+            <div class="flex gap-3 pl-5">
+              <p class="font-bold">Status :</p>
+              <p id="statusShow" class="text-blue-600"></p>
+            </div>
+            <div class="flex gap-3 pb-5 pl-5">
+              <p class="font-bold">Grade :</p>
+              <p id="gradeShow" class="text-red-500"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

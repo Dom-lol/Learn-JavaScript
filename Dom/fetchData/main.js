@@ -1,4 +1,4 @@
-const url = "http://localhost/rean/dataAPI/info.php";
+const url = "https://jsonplaceholder.typicode.com/users";
 
 // select element
 const statusMessage = document.getElementById("statusMessage");
