@@ -1,7 +1,9 @@
 // Dropsown Menu
-
 const dropdownBtn = document.getElementById("dropdownBtn");
 const menuBox = document.getElementById("menuBox");
+// Dashboard Modules
+const moduleDashboard = document.getElementById("dashboardModule");
+moduleDashboard.classList.remove("hidden");
 
 dropdownBtn.addEventListener("click", () => {
   menuBox.classList.toggle("hidden");
@@ -20,10 +22,12 @@ open_Module_AnalyScore.addEventListener("click", () => {
   module_Analy_Score.classList.remove("hidden");
   menuBox.classList.add("hidden");
   BMI_Calculator.classList.add("hidden");
+  moduleDashboard.classList.add("hidden");
 });
 
 close_Module_AnalyScore.addEventListener("click", () => {
   module_Analy_Score.classList.add("hidden");
+  moduleDashboard.classList.remove("hidden");
 });
 
 // analy Score
@@ -106,8 +110,7 @@ close_Module_Result.addEventListener("click", () => {
   module_Analy_Score.classList.remove("hidden");
 });
 
-// note
-
+// Bmi modules
 const BMI_Calculator = document.getElementById("BMI_Calculator");
 const open_BMI_Calculator = document.getElementById("open_BMI_Calculator");
 
@@ -115,6 +118,7 @@ open_BMI_Calculator.addEventListener("click", () => {
   BMI_Calculator.classList.remove("hidden");
   menuBox.classList.add("hidden");
   module_Analy_Score.classList.add("hidden");
+  moduleDashboard.classList.add("hidden");
 });
 
 // BMI
@@ -149,6 +153,8 @@ submitBMILive.addEventListener("click", () => {
   ) {
     errorWeightLive.textContent = errorWeight;
     console.log(errorWeight);
+  } else if (!Number(heightVal) || !Number(weightVal)) {
+    console.log("Please enter only Number");
   } else {
     openresultBmi.classList.remove("hidden");
 
@@ -182,6 +188,13 @@ resetBmi.addEventListener("click", () => {
   weightLive.value = "";
   heightLive.value = "";
 
-  bmiRel.textContent = "";
-  bmitStatusLive.textContent = "";
+  // bmiRel.textContent = "";
+  // bmitStatusLive.textContent = "";
+  openresultBmi.classList.add("hidden");
+});
+
+const closeBmi = document.getElementById("closeBmi_Module");
+closeBmi.addEventListener("click", function () {
+  BMI_Calculator.classList.add("hidden");
+  moduleDashboard.classList.remove("hidden");
 });

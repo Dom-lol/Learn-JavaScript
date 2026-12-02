@@ -32,7 +32,7 @@
               >
               <a
                 id="open_Module_AnalyScore"
-                class="block px-4 py-2 text-sm hover:bg-slate-700"
+                class="block px-4 py-2 text-sm cursor-pointer hover:bg-slate-700"
                 >Analy Score</a
               >
               <a
@@ -57,6 +57,25 @@
 
       <div class="w-full h-0.5 bg-slate-200"></div>
 
+      <!-- Dashboard of app -->
+      <section
+        id="dashboardModule"
+        class="hidden px-3 pt-5 das dashboardModule"
+      >
+        <div class="text-[12px]">
+          <h4 class="font-medium">
+            Welcome to <span class="font-bold uppercase">Dom App</span>
+          </h4>
+        </div>
+        <div class="bg-[#FF933D] w-full h-[150px] mt-2 rounded-[30px]"></div>
+        <section>
+          <h4 class="text-[12px] pt-5 uppercase font-medium">App</h4>
+          <div class="pt-2">
+            <div class="bg-slate-500 w-[50px] h-[50px] rounded-[10px]"></div>
+          </div>
+        </section>
+      </section>
+
       <section>
         <div
           id="module_Analy_Score"
@@ -76,7 +95,7 @@
               ><br />
               <input
                 class="w-full py-1 mt-1 mb-3 border-2 border-blue-600 rounded-sm cursor-pointer"
-                type="text"
+                type="number"
                 name=""
                 id="mathInput"
                 placeholder="Your Score..."
@@ -87,7 +106,7 @@
               ><br />
               <input
                 class="w-full py-1 mt-1 mb-3 border-2 border-blue-600 rounded-sm cursor-pointer"
-                type="text"
+                type="number"
                 name=""
                 id="statisticInput"
                 placeholder="Your Score..."
@@ -98,7 +117,7 @@
               ><br />
               <input
                 class="w-full py-1 mt-1 mb-3 border-2 border-blue-600 rounded-sm cursor-pointer"
-                type="text"
+                type="number"
                 name=""
                 id="khmerInput"
                 placeholder="Your Score..."
@@ -149,7 +168,7 @@
               <p id="totalScoreShow" class="text-blue-600"></p>
             </div>
             <div class="flex gap-3 pl-5">
-              <p class="font-bold">Average :</p>
+              <p class="font-bold">Avera ge :</p>
               <div class="flex">
                 <p id="averageShow" class="text-blue-600"></p>
                 <p>%</p>
@@ -169,11 +188,12 @@
 
       <!-- Note Module -->
       <section id="BMI_Calculator" class="hidden">
-        <div
-          class="bg-[#FF933D] w-[320px] h-[200px] m-auto mt-3 rounded-[30px]"
-        >
+        <div id="closeBmi_Module" class="mt-2 mr-2 cursor-pointer text-end">
+          <i class="text-red-600 fa-regular fa-circle-xmark"></i>
+        </div>
+        <div class="bg-[#FF933D] w-[320px] h-[200px] m-auto rounded-[30px]">
           <img
-            class="rounded-[30px]"
+            class="rounded-[30px] relative"
             src="https://www.nhlbi.nih.gov/sites/default/files/media/images/patient%20and%20provider.jpg"
             alt=""
           />
@@ -189,7 +209,7 @@
               <label for="" class="font-bold">Height</label>
               <input
                 class="ml-7 border-slate-300 border-1 w-[100px] rounded-md"
-                type="text"
+                type="number"
                 name=""
                 id="heightInput"
               />
@@ -203,7 +223,7 @@
               <label for="" class="font-bold">Weight</label>
               <input
                 class="border-slate-300 border-1 w-[100px] ml-5 rounded-md"
-                type="text"
+                type="number"
                 name=""
                 id="weightInput"
               />
