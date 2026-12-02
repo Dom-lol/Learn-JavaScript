@@ -1,57 +1,249 @@
 <!doctype html>
-<html lang="km">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <title>EZ Icon Menu</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/js/all.js"></script>
+    <title>Document</title>
   </head>
-  <body class="p-8 bg-slate-900 text-slate-100">
-    <div class="relative inline-block">
-      <!-- Icon Menu Button -->
-      <button
-        id="menuBtn"
-        type="button"
-        class="p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700"
-      >
-        <!-- Hamburger Icon -->
-        <svg
-          class="w-6 h-6"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M4 6h16M4 12h16M4 18h16"
-          />
-        </svg>
-      </button>
+  <body class="flex justify-between bg-blue-500">
+    <section class="bg-[#f4f4f4] h-[600px] w-[350px] ml-[60px] mt-[60px] m-0">
+      <header class="flex items-center justify-between px-4 py-2">
+        <div class="flex items-center gap-2">
+          <!-- ដាក់ id លើ button ផ្ទាល់ -->
+          <div class="relative">
+            <button
+              id="dropdownBtn"
+              type="button"
+              class="p-1 cursor-pointer text-slate-800"
+            >
+              <i class="fa-solid fa-bars"></i>
+            </button>
 
-      <!-- Menu -->
+            <div
+              id="menuBox"
+              class="absolute left-0 z-50 hidden py-1 mt-2 border rounded-lg shadow-lg w-44 bg-slate-800 text-slate-100 border-slate-700"
+            >
+              <a
+                href="./index.html"
+                class="block px-4 py-2 text-sm hover:bg-slate-700"
+                >Home</a
+              >
+              <a
+                id="open_Module_AnalyScore"
+                class="block px-4 py-2 text-sm hover:bg-slate-700"
+                >Analy Score</a
+              >
+              <a
+                id="open_BMI_Calculator"
+                href="#"
+                class="block px-4 py-2 text-sm hover:bg-slate-700"
+                >BMI Calculator</a
+              >
+            </div>
+          </div>
+
+          <div class="font-bold uppercase cursor-pointer text-slate-900">
+            Dom app
+          </div>
+        </div>
+        <div>
+          <i
+            class="cursor-pointer fa-solid fa-magnifying-glass text-slate-800"
+          ></i>
+        </div>
+      </header>
+
+      <div class="w-full h-0.5 bg-slate-200"></div>
+
+      <section>
+        <div
+          id="module_Analy_Score"
+          class="hidden bg-[#ffffff] border-1 border-slate-200 w-[300px] h-auto m-auto mt-[50px]"
+        >
+          <div
+            id="close_Module_AnalyScore"
+            class="flex justify-end pt-1 pr-1 cursor-pointer"
+          >
+            <i class="text-red-600 fa-regular fa-circle-xmark"></i>
+          </div>
+          <h2 class="font-bold text-center capitalize">Analy Score</h2>
+          <div>
+            <form action="" class="pl-5 pr-5">
+              <label for="" class="font-bold text-gray-500 text-[13px]"
+                >Math</label
+              ><br />
+              <input
+                class="w-full py-1 mt-1 mb-3 border-2 border-blue-600 rounded-sm cursor-pointer"
+                type="text"
+                name=""
+                id="mathInput"
+                placeholder="Your Score..."
+                required
+              />
+              <br /><label for="" class="font-bold text-gray-500 text-[13px]"
+                >Statistic</label
+              ><br />
+              <input
+                class="w-full py-1 mt-1 mb-3 border-2 border-blue-600 rounded-sm cursor-pointer"
+                type="text"
+                name=""
+                id="statisticInput"
+                placeholder="Your Score..."
+                required
+              />
+              <br /><label for="" class="font-bold text-gray-500 text-[13px]"
+                >Khmer</label
+              ><br />
+              <input
+                class="w-full py-1 mt-1 mb-3 border-2 border-blue-600 rounded-sm cursor-pointer"
+                type="text"
+                name=""
+                id="khmerInput"
+                placeholder="Your Score..."
+                required
+              />
+              <br />
+              <button
+                class="w-full py-2 mb-5 font-bold text-white uppercase bg-blue-600"
+                id="submitScore"
+                type="submit"
+              >
+                Submit
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
       <div
-        id="menuBox"
-        class="hidden absolute left-0 mt-2 w-44 rounded-lg bg-slate-800 border border-slate-700 py-1 shadow-lg"
+        id="result_Module"
+        class="hidden bg-[#ffffff] border-1 border-slate-200 w-[300px] h-auto m-auto mt-[50px]"
       >
-        <a href="#" class="block px-4 py-2 text-sm hover:bg-slate-700">Home</a>
-        <a href="#" class="block px-4 py-2 text-sm hover:bg-slate-700"
-          >Profile</a
+        <div
+          id="close_Module_Result"
+          class="flex justify-end pt-1 pr-1 cursor-pointer"
         >
-        <a href="#" class="block px-4 py-2 text-sm hover:bg-slate-700"
-          >Settings</a
-        >
+          <i class="text-red-600 fa-regular fa-circle-xmark"></i>
+        </div>
+        <h2 class="font-bold text-center capitalize text-[18px]">Result</h2>
+        <div>
+          <div class="flex gap-3 pl-5">
+            <p class="text-slate-700">Math score :</p>
+            <p id="mathShow"></p>
+          </div>
+          <div class="flex gap-3 pl-5">
+            <p class="text-slate-700">Statistic score :</p>
+            <p id="statisticShow"></p>
+          </div>
+          <div class="flex gap-3 pb-2 pl-5">
+            <p class="text-slate-700">Khmer score :</p>
+            <p id="khmerShow"></p>
+          </div>
+          <div class="w-[200px] m-auto h-0.5 bg-slate-200"></div>
+
+          <div class="pt-2">
+            <div class="flex gap-3 pl-5">
+              <p class="font-bold">Total Score :</p>
+              <p id="totalScoreShow" class="text-blue-600"></p>
+            </div>
+            <div class="flex gap-3 pl-5">
+              <p class="font-bold">Average :</p>
+              <div class="flex">
+                <p id="averageShow" class="text-blue-600"></p>
+                <p>%</p>
+              </div>
+            </div>
+            <div class="flex gap-3 pl-5">
+              <p class="font-bold">Status :</p>
+              <p id="statusShow" class="text-blue-600"></p>
+            </div>
+            <div class="flex gap-3 pb-5 pl-5">
+              <p class="font-bold">Grade :</p>
+              <p id="gradeShow" class="text-red-500"></p>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <script>
-      const menuBtn = document.getElementById("menuBtn");
-      const menuBox = document.getElementById("menuBox");
+      <!-- Note Module -->
+      <section id="BMI_Calculator" class="hidden">
+        <div
+          class="bg-[#FF933D] w-[320px] h-[200px] m-auto mt-3 rounded-[30px]"
+        >
+          <img
+            class="rounded-[30px]"
+            src="https://www.nhlbi.nih.gov/sites/default/files/media/images/patient%20and%20provider.jpg"
+            alt=""
+          />
+        </div>
+        <div class="m-auto">
+          <h3
+            class="font-medium uppercase text-slate-900 text-[16px] pl-5 pt-7"
+          >
+            BMI Calculator
+          </h3>
+          <form action="" class="pt-5">
+            <div class="flex pl-5">
+              <label for="" class="font-bold">Height</label>
+              <input
+                class="ml-7 border-slate-300 border-1 w-[100px] rounded-md"
+                type="text"
+                name=""
+                id="heightInput"
+              />
+              <span class="ml-2 text-[12px] text-slate-500">Centimeters</span>
+            </div>
+            <div
+              id="errorHeight"
+              class="text-center text-[11px] text-red-600"
+            ></div>
+            <div class="pt-4 pl-5">
+              <label for="" class="font-bold">Weight</label>
+              <input
+                class="border-slate-300 border-1 w-[100px] ml-5 rounded-md"
+                type="text"
+                name=""
+                id="weightInput"
+              />
+              <span class="ml-1 text-[12px] text-slate-500"> Kilograms</span>
+            </div>
+            <div
+              id="errorWeight"
+              class="text-center text-[11px] text-red-600"
+            ></div>
+            <button
+              class="mt-5 cursor-pointer w-[250px] m-auto flex justify-center py-2 font-bold text-white capitalize bg-blue-600 text-[16px] rounded-[50px]"
+              id="submitBMI"
+              type="submit"
+            >
+              Calculate Your BMI
+            </button>
+          </form>
+          <!-- result BMI -->
+          <div
+            id="resultBmi_Module"
+            class="hidden bg-[#1D356D] w-[320px] h-[100px] m-auto mt-3"
+          >
+            <h3 class="pt-1 text-center text-white">
+              Your BMI is <span id="bmiResult" class="text-green-500"></span>
+            </h3>
+            <h2 id="bmiStatus" class="pt-2 text-center text-[25px]"></h2>
+            <div class="flex justify-end mr-2">
+              <div
+                class="cursor-pointer bg-red-500 w-[60px] h-[20px] rounded-sm flex items-center justify-center"
+              >
+                <p id="bmiReset" class="text-[12px] leading-none text-white">
+                  Reset
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
 
-      menuBtn.addEventListener("click", () => {
-        menuBox.classList.toggle("hidden");
-      });
-    </script>
+    <script src="./main.js"></script>
   </body>
 </html>

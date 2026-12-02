@@ -19,6 +19,7 @@ const close_Module_AnalyScore = document.getElementById(
 open_Module_AnalyScore.addEventListener("click", () => {
   module_Analy_Score.classList.remove("hidden");
   menuBox.classList.add("hidden");
+  BMI_Calculator.classList.add("hidden");
 });
 
 close_Module_AnalyScore.addEventListener("click", () => {
@@ -30,7 +31,7 @@ const mathInput = document.getElementById("mathInput");
 const statisticInput = document.getElementById("statisticInput");
 const khmerInput = document.getElementById("khmerInput");
 const submitScore = document.getElementById("submitScore");
-
+const result_Module = document.getElementById("result_Module");
 submitScore.addEventListener("click", () => {
   // Inout Values
   const mathVal = mathInput.value;
@@ -103,4 +104,84 @@ const home = document.getElementById("home");
 close_Module_Result.addEventListener("click", () => {
   result_Module.classList.add("hidden");
   module_Analy_Score.classList.remove("hidden");
+});
+
+// note
+
+const BMI_Calculator = document.getElementById("BMI_Calculator");
+const open_BMI_Calculator = document.getElementById("open_BMI_Calculator");
+
+open_BMI_Calculator.addEventListener("click", () => {
+  BMI_Calculator.classList.remove("hidden");
+  menuBox.classList.add("hidden");
+  module_Analy_Score.classList.add("hidden");
+});
+
+// BMI
+// រូបមន្ត: BMI = ទម្ងន់ (kg) ÷ [កម្ពស់ (m) × កម្ពស់ (m)]
+const weightLive = document.getElementById("weightInput");
+const heightLive = document.getElementById("heightInput");
+const submitBMILive = document.getElementById("submitBMI");
+const openresultBmi = document.getElementById("resultBmi_Module");
+
+const errorWeightLive = document.getElementById("errorWeight");
+const errorHeightLive = document.getElementById("errorHeight");
+const bmitStatusLive = document.getElementById("bmiStatus");
+const bmiRel = document.getElementById("bmiResult");
+
+submitBMILive.addEventListener("click", () => {
+  weightVal = weightLive.value;
+  heightVal = heightLive.value;
+
+  const heightM = heightVal / 100;
+
+  const errorHeight = "Please enter a height between 91.44 cm and 271.78 cm.";
+  const errorWeight =
+    "Please enter a weight between 24.947 kgs and 453.592 kgs.";
+
+  if (Number.isNaN(heightVal) || heightVal < 91.44 || heightVal > 271.78) {
+    errorHeightLive.textContent = errorHeight;
+    console.log(errorHeight);
+  } else if (
+    Number.isNaN(weightVal) ||
+    weightVal < 24.947 ||
+    weightVal > 453.592
+  ) {
+    errorWeightLive.textContent = errorWeight;
+    console.log(errorWeight);
+  } else {
+    openresultBmi.classList.remove("hidden");
+
+    const bmi = Number(weightVal) / (Number(heightM) * Number(heightM));
+    console.log(bmi.toFixed(2));
+    bmiRel.textContent = bmi.toFixed(2);
+    console.log(weightVal, heightVal);
+
+    if (bmi > 30.0) {
+      console.log("Obesity");
+      bmitStatusLive.style.color = "Red";
+      bmitStatusLive.textContent = "Obesity";
+    } else if (bmi > 25.0 && bmi <= 29.9) {
+      console.log("Overweight");
+      bmitStatusLive.style.color = "yellow";
+      bmitStatusLive.textContent = "Overweight";
+    } else if (bmi > 18.5 && bmi <= 24.9) {
+      console.log("Healthy");
+      bmitStatusLive.style.color = "green";
+      bmitStatusLive.textContent = "Healthy";
+    } else if (bmi < 18.5) {
+      console.log("Underweight");
+      bmitStatusLive.style.color = "#B8CFB3";
+      bmitStatusLive.textContent = "Underweight";
+    }
+  }
+});
+
+const resetBmi = document.getElementById("bmiReset");
+resetBmi.addEventListener("click", () => {
+  weightLive.value = "";
+  heightLive.value = "";
+
+  bmiRel.textContent = "";
+  bmitStatusLive.textContent = "";
 });
